@@ -458,6 +458,35 @@ mod tests {
         assert_eq!(key(None, &[r"C:\Windows\powershell.exe"]), "shell");
     }
 
+    #[test]
+    fn jcode_and_kilo_programs_resolve_for_reports_and_processes() {
+        assert_eq!(key(Some("jcode"), &[]), "jcode");
+        assert_eq!(key(Some("kilo"), &[]), "kilo");
+        assert_eq!(key(None, &["/home/user/.local/bin/jcode"]), "jcode");
+        assert_eq!(
+            key(
+                None,
+                &["/home/user/.jcode/builds/versions/1.2.3/jcode-linux-x86_64.bin"]
+            ),
+            "jcode"
+        );
+        assert_eq!(key(None, &["/opt/kilo/bin/kilo"]), "kilo");
+        assert_eq!(key(None, &["kilo-code"]), "kilo");
+        assert_eq!(name("jcode"), "Jcode");
+        assert_eq!(name("kilo"), "Kilo Code");
+        let startable = startable();
+        assert!(
+            startable
+                .iter()
+                .any(|a| a["key"] == "jcode" && a["run"] == json!(["jcode"]))
+        );
+        assert!(
+            startable
+                .iter()
+                .any(|a| a["key"] == "kilo" && a["run"] == json!(["kilo"]))
+        );
+    }
+
     #[cfg(unix)]
     #[test]
     fn installed_checks_functions_and_quoted_names_but_not_aliases() {

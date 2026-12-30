@@ -24,6 +24,8 @@ const AGENTS = [
   ["grok", "Grok", "icons/grok.svg"],
   ["kimi", "Kimi", "icons/kimi.svg"],
   ["crush", "Crush", "icons/crush.svg"],
+  ["jcode", "Jcode", "icons/jcode.svg"],
+  ["kilo", "Kilo Code", "icons/kilo.svg"],
 ];
 
 const GAMES = { mines: ["Mines", "mines"], sol: ["Solitaire", "sol"] };
